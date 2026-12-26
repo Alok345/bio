@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   description,
   authors: [{ name: "Alok Kumar Panday", url: siteUrl }],
   alternates: { canonical: "/" },
+  verification: { google: "cdNXv4TT6nkcCPylpwxsTuOQVxrSxxoGLKKftre_yZs" },
   robots: { index: true, follow: true },
   openGraph: {
     title,
