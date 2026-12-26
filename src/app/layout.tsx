@@ -3,25 +3,29 @@ import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 import { Toaster } from "@/components/ui/sonner";
 
+const siteUrl = "https://alok-sde.vercel.app";
+const title = "Alok Kumar Panday | Backend & Full-Stack Developer";
+const description =
+  "Portfolio of Alok Kumar Panday, a software engineer building backend APIs, web applications, and mobile apps with PHP, React, Next.js, and Flutter.";
+
 export const metadata: Metadata = {
-  title: "Alok Kumar Panday | Full Stack Developer",
-  description:
-    "Full Stack Developer specializing in Next.js, React.js, Firebase, Flutter, and PHP. Building scalable web and mobile applications.",
-  keywords: [
-    "Full Stack Developer",
-    "Next.js",
-    "React.js",
-    "Firebase",
-    "Flutter",
-    "PHP Developer",
-    "Alok Kumar Panday",
-    "Portfolio",
-  ],
-  authors: [{ name: "Alok Kumar Panday" }],
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  authors: [{ name: "Alok Kumar Panday", url: siteUrl }],
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
   openGraph: {
-    title: "Alok Kumar Panday | Full Stack Developer",
-    description: "Full Stack Developer specializing in Next.js, React, Firebase, Flutter",
+    title,
+    description,
+    url: siteUrl,
+    siteName: "Alok Kumar Panday",
     type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title,
+    description,
   },
 };
 

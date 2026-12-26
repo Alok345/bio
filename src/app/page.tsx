@@ -48,8 +48,26 @@ export default function Home() {
     sectionRefs.current[i]?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const profileSchema = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    mainEntity: {
+      "@type": "Person",
+      name: "Alok Kumar Panday",
+      jobTitle: "Software Development Engineer II",
+      url: "https://alok-sde.vercel.app/",
+      sameAs: ["https://github.com/Alok345", "https://www.linkedin.com/in/alok31/"],
+    },
+  };
+
   return (
     <main className="relative">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(profileSchema).replace(/</g, "\\u003c"),
+        }}
+      />
       <div className="stars" />
       <ParticleBackground />
 
