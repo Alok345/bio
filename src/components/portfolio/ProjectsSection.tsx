@@ -27,6 +27,27 @@ const TECH_LOGOS: Record<string, string> = {
   JavaScript: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
 };
 
+const OPEN_SOURCE_CONTRIBUTIONS = [
+  {
+    name: "Academic Portal Monitor",
+    status: "6 pull requests merged",
+    description:
+      "Fixed grade calculations, activity updates, notifications, and ZIP document parsing, with regression tests.",
+    techStack: ["Python", "SQLite", "Unit tests"],
+    url: "https://github.com/haseeb786-code/portal-app/pulls?q=is%3Apr+author%3AAlok345+is%3Amerged",
+    linkLabel: "View merged contributions",
+  },
+  {
+    name: "WebStatus",
+    status: "Pull request submitted",
+    description:
+      "Added a link from feature pages to their source definitions, with browser tests for the link and its rendering.",
+    techStack: ["TypeScript", "Lit", "Browser tests"],
+    url: "https://github.com/GoogleChrome/webstatus.dev/pull/3110",
+    linkLabel: "View pull request",
+  },
+];
+
 const PROJECT_COLORS = [
   "from-purple-900/40 to-violet-900/40",
   "from-blue-900/40 to-cyan-900/40",
@@ -62,6 +83,37 @@ export default function ProjectsSection() {
           </h2>
           <div className="section-line w-24" />
         </motion.div>
+
+        <div className="mb-12">
+          <h3 className="text-2xl font-semibold text-white mb-2">Open Source</h3>
+          <p className="text-muted-foreground text-sm mb-6">
+            Fixes and improvements contributed to public projects.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {OPEN_SOURCE_CONTRIBUTIONS.map((contribution) => (
+              <article key={contribution.name} className="glass-card rounded-2xl p-5 flex flex-col gap-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h4 className="font-bold text-white text-lg">{contribution.name}</h4>
+                  <span className="text-xs font-medium text-purple-300">{contribution.status}</span>
+                </div>
+                <p className="text-muted-foreground text-sm leading-relaxed">{contribution.description}</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {contribution.techStack.map((tech) => (
+                    <span key={tech} className="tech-badge">{tech}</span>
+                  ))}
+                </div>
+                <a
+                  href={contribution.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-fit items-center gap-1.5 text-sm font-medium text-purple-300 hover:text-white transition-colors"
+                >
+                  <Github size={15} /> {contribution.linkLabel} <ExternalLink size={13} />
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((project, i) => (
